@@ -1,25 +1,39 @@
+# Змінні оточення (секрети)
 .env
 .env.local
 *.pem
 *.key
 *.crt
 
+# Локальні конфігурації маршрутизації (використовуйте configs/routes.example.yaml як шаблон)
+configs/routes.yaml
+
+# Артефакти збирання та покриття тестів
 bin/
 dist/
 *.exe
 *.out
+coverage.out
 
+# Залежності та кеш
 vendor/
 node_modules/
 __pycache__/
 *.pyc
 
+# Сирі набори даних та дампи трафіку (зберігаються поза Git)
+data/raw/
+*.pcap
+*.pcapng
+*.csv
+
+# Системні та IDE файли
 .idea/
 .vscode/
 *.swp
 .DS_Store
 Thumbs.db
 
+# Журнали роботи
 *.log
 logs/
-EOF

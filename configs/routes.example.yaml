@@ -1,0 +1,23 @@
+# Шаблон конфігурації мультитенантної маршрутизації за HTTP-заголовком Host.
+# Скопіюйте у configs/routes.yaml для локального запуску.
+
+routes:
+  # Профіль захисту класичного вебзастосунку (з підтримкою JS-челенджу на пограничному порозі)
+  - host: app.example.local
+    upstream: http://target-app:3000
+    mode: web
+    challenge_enabled: true
+    verify_static_assets: true
+    challenge_threshold: 0.60
+    block_threshold: 0.85
+    block_status_code: 403
+
+  # Профіль захисту чистого REST / gRPC API (пасивний L7-аналіз без клієнтського JS)
+  - host: api.example.local
+    upstream: http://target-app:3001
+    mode: api
+    challenge_enabled: false
+    verify_static_assets: false
+    challenge_threshold: 0.75
+    block_threshold: 0.85
+    block_status_code: 429
